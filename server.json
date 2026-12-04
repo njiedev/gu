@@ -1,7 +1,7 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.njiedev/gu",
-  "description": "Turn your scripts and CLIs into tested MCP tools. Install once, use from any project.",
+  "description": "Wrap local scripts and CLI tools as tested MCP tools usable from any project.",
   "repository": {
     "url": "https://github.com/njiedev/gu",
     "source": "github"

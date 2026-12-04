@@ -3,23 +3,23 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>gu — your tools, ready for your agent</title>
-  <meta name="description" content="gu turns personal command-line tools into tools your AI agent can use.">
+  <title>gu — Turn local CLI tools into MCP tools</title>
+  <meta name="description" content="gu wraps local command-line tools and scripts as MCP tools for Claude Code, Codex, and other MCP clients.">
   <meta name="theme-color" content="#09090a">
   <meta name="color-scheme" content="only dark">
   <link rel="icon" href="./assets/chakram-pixel.svg" type="image/svg+xml">
   <!-- Link previews. The image URL is absolute because preview crawlers ignore relative ones; regenerate it with scripts/render-banner.mjs. -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="gu">
-  <meta property="og:title" content="gu — your tools, ready for your agent">
-  <meta property="og:description" content="Turn the command-line tools you build for yourself into tested tools your AI agent can find and use. Works with Claude Code and Codex.">
+  <meta property="og:title" content="gu — Turn local CLI tools into MCP tools">
+  <meta property="og:description" content="Wrap local scripts and command-line tools as MCP tools with a gu.yaml manifest and smoke test. Works with Claude Code and Codex.">
   <meta property="og:image" content="https://raw.githubusercontent.com/njiedev/gu/main/site/assets/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="The gu logo and the words 'Your tools, ready for your agent' above a pixel-art forest at night">
+  <meta property="og:image:alt" content="The gu logo and the words 'Turn local CLI tools into MCP tools.' above a pixel-art forest at night">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="gu — your tools, ready for your agent">
-  <meta name="twitter:description" content="Turn the command-line tools you build for yourself into tested tools your AI agent can find and use.">
+  <meta name="twitter:title" content="gu — Turn local CLI tools into MCP tools">
+  <meta name="twitter:description" content="Wrap local scripts and command-line tools as MCP tools for Claude Code, Codex, and other MCP clients.">
   <meta name="twitter:image" content="https://raw.githubusercontent.com/njiedev/gu/main/site/assets/og-image.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -184,10 +184,10 @@
       <details class="mobile-nav"><summary>Contents</summary></details>
 
       <section id="about">
-        <h1>Your tools, ready for your agent.</h1>
-        <p class="lede">gu turns the little command-line tools you build for yourself into tools your AI agent can find and use.</p>
-        <p>Ask your coding agent to publish a tool, or run <code>gu publish</code> yourself. The agent writes a short <code>gu.yaml</code> describing how to call the tool and test it. gu installs a local copy, runs its smoke test, and connects itself to <strong>Claude Code</strong> and <strong>Codex</strong>. From then on your agent can use the tool from any project.</p>
-        <p>Everything runs on your machine, on macOS and Linux. Nothing is uploaded to a registry.</p>
+        <h1>Turn local CLI tools into MCP tools.</h1>
+        <p class="lede">gu wraps your command-line tools and scripts as local MCP tools so coding agents can call them from any project.</p>
+        <p>Ask your coding agent to publish a tool, or run <code>gu publish</code> directly. It creates a short <code>gu.yaml</code> describing the command, arguments, and smoke test. gu installs an isolated copy, runs the smoke test, and registers itself with <strong>Claude Code</strong> and <strong>Codex</strong>.</p>
+        <p>Everything runs locally on macOS and Linux. Nothing is uploaded to a registry.</p>
       </section>
 
       <section id="install">
@@ -214,9 +214,9 @@
       <section id="quickstart">
         <h2>Quickstart</h2>
         <ol class="steps">
-          <li><p><strong>Ask your agent.</strong> Tell it “install gu and publish ~/code/my-tool”. It runs <code>gu publish</code>, writes the card, and installs the tool. You don't need to review any YAML.</p></li>
-          <li><p><strong>gu connects itself.</strong> After the first install, gu adds itself to Claude Code (and Codex, if you have it). In your own terminal it asks first.</p></li>
-          <li><p><strong>Just ask for it.</strong> Open a fresh agent session and say what you want in plain English. Your agent picks the right tool and runs it.</p></li>
+          <li><p><strong>Publish a tool.</strong> Tell your agent “install gu and publish ~/code/my-tool”. It runs <code>gu publish</code>, writes <code>gu.yaml</code>, and installs the tool.</p></li>
+          <li><p><strong>Register the MCP server.</strong> After the first install, gu registers itself with Claude Code (and Codex, if installed). When run interactively, it asks before editing configs.</p></li>
+          <li><p><strong>Use it from any session.</strong> Open a fresh agent session and ask for the task normally; the agent calls the registered MCP tool.</p></li>
           <li><p><strong>Commit <code>gu.yaml</code> and <code>.gu/test/</code>.</strong> Then another machine can run <code>gu install github.com/&lt;owner&gt;/&lt;repo&gt;</code>.</p></li>
         </ol>
       </section>
@@ -279,7 +279,7 @@
           <tr><td>tools</td><td>Each command the agent can call, with its arguments.</td></tr>
           <tr><td>install</td><td>The Python or Node setup gu prepares for the tool.</td></tr>
           <tr><td>platforms</td><td>Which systems the tool works on. gu checks before installing.</td></tr>
-          <tr><td>test</td><td>A smoke test on tiny sample inputs, never your real files.</td></tr>
+          <tr><td>test</td><td>A smoke test run against small sample inputs stored in <code>.gu/test/</code>.</td></tr>
         </table>
       </section>
 
@@ -307,7 +307,7 @@ export GU_LLM=anthropic</span><button class="copy" type="button" aria-label="Cop
         <h3>Which systems?</h3>
         <p>macOS and Linux.</p>
         <h3>Why “gu”?</h3>
-        <p>In <em>Reverend Insanity</em>, Gu are small creatures a Gu Master raises and calls on to do one thing well. Same idea: lots of small tools, each with one job, ready when called.</p>
+        <p>Named after Gu in <em>Reverend Insanity</em>, which are small creatures a Gu Master raises and uses for specific tasks. The name fit a collection of small single-purpose tools.</p>
       </section>
 
       <footer>

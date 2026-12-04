@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/njiedev/gu/main/site/assets/readme-banner.gif" alt="gu: your tools, ready for your agent" width="100%">
+  <img src="https://raw.githubusercontent.com/njiedev/gu/main/site/assets/readme-banner.gif" alt="gu: turn local CLI tools into MCP tools" width="100%">
 </p>
 
 <p align="center">
@@ -9,11 +9,11 @@
   <img src="https://img.shields.io/badge/Claude_Code-plugin-2b2b2f" alt="Claude Code plugin">
 </p>
 
-**Turn your scripts and command-line tools into MCP tools for Claude Code, Codex and any MCP client, without writing a server.**
+**Wrap your scripts and command-line tools as local MCP tools for Claude Code, Codex, and other MCP clients.**
 
-gu turns the little command-line tools you build for yourself into tools your AI agent can find and use. A short `gu.yaml` card says how to call the tool and how to test it. gu installs a checked copy, runs its test, and connects itself to Claude Code and Codex over MCP (the Model Context Protocol). From then on your agent can use the tool from any project.
+gu wraps local CLI tools and scripts behind a single MCP server. A short `gu.yaml` file defines how to install, call, and test each tool. gu copies the tool into an isolated environment, runs its smoke test, and registers the MCP server with Claude Code and Codex so any project session can call it.
 
-Everything runs on your machine, on macOS and Linux. Nothing is uploaded to a registry.
+Everything runs locally on macOS and Linux; nothing is uploaded to a registry.
 
 ## Install
 
@@ -46,9 +46,9 @@ You'll also need:
 
 ## Quickstart
 
-1. **Ask your agent.** Tell it "publish ~/code/my-tool with gu". It runs `gu publish`, writes the card, and installs the tool. You don't need to review any YAML.
-2. **gu connects itself.** After the first install, gu adds itself to Claude Code (and Codex, if you have it). When you run gu in your own terminal, it asks first.
-3. **Just ask for it.** Open a new agent session and say what you want in plain English. Your agent picks the right tool and runs it.
+1. **Publish a tool.** Tell your agent "publish ~/code/my-tool with gu". It runs `gu publish`, writes `gu.yaml`, and installs the tool.
+2. **Register the MCP server.** After the first install, gu registers itself with Claude Code (and Codex, if installed). When run interactively in a terminal, it asks before editing configs.
+3. **Use it from any session.** Open a new agent session and ask for the task normally; the agent calls the registered MCP tool.
 4. **Commit `gu.yaml` and `.gu/test/`.** Then another machine can run `gu install github.com/<owner>/<repo>`.
 
 ## Example
@@ -95,10 +95,10 @@ Installed tools live in `~/.gu/tools/`. Set `GU_HOME` to keep them somewhere els
 
 ## How tools run
 
-- **In your project.** Tools run in the folder your agent is working in, so files they write land where you are. gu lists those files in its reply and attaches any images.
-- **Safely for the agent.** Commands run as plain argument lists, without a shell, with no keyboard input and with a time limit, so a tool that waits for input can't hang your agent. Long jobs send progress updates.
-- **From a tested copy.** `gu install` copies the tool, sets up its own Python or Node environment, and runs its test from an empty folder before your agent can see it. If you edit the source afterwards, `gu status` and the tool's replies tell you to run `gu install` again.
-- **With its secrets.** A card can list the environment variables a tool needs. gu asks for each one once, in your terminal, and stores it in `~/.gu/secrets.json`, readable only by you. Each tool only gets the secrets it lists.
+- **Working directory:** Tools run in the agent's current project directory, so generated files land in the workspace. gu reports created files in the tool response and attaches generated images.
+- **Execution limits:** Commands run directly as argument lists (no shell), with stdin closed and a timeout so interactive prompts can't hang a session. Long-running jobs emit progress updates.
+- **Isolated installs:** `gu install` copies the tool into `~/.gu/tools/`, sets up its own Python or Node environment, and runs the smoke test in an empty directory before exposing it over MCP. If you edit the source later, `gu status` and tool replies warn that the installed copy is stale.
+- **Secrets:** A `gu.yaml` can declare required environment variables. gu prompts once in your terminal, stores values in `~/.gu/secrets.json` (owner-readable only), and passes each tool only the variables it declared.
 
 ## Who writes the card
 

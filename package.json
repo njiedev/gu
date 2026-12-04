@@ -2,7 +2,7 @@
   "name": "@njiedev/gu",
   "version": "0.1.1",
   "mcpName": "io.github.njiedev/gu",
-  "description": "Turn your scripts and CLIs into tested MCP tools for Claude Code, Codex and any MCP client. One command, local, no server to write.",
+  "description": "Wrap local scripts and CLI tools as tested MCP tools for Claude Code, Codex, and other MCP clients.",
   "keywords": [
     "mcp",
     "mcp-server",

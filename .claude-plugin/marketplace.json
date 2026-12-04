@@ -1,12 +1,12 @@
 {
   "name": "gu",
   "owner": { "name": "njiedev", "url": "https://github.com/njiedev" },
-  "metadata": { "description": "gu: your tools, ready for your agent." },
+  "metadata": { "description": "Turn local CLI tools into MCP tools." },
   "plugins": [
     {
       "name": "gu",
       "source": "./plugin",
-      "description": "Turn the command-line tools you write for yourself into tested tools Claude can find and use in every project.",
+      "description": "Wrap local scripts and command-line tools as tested MCP tools that Claude Code can use across projects.",
       "version": "0.1.1",
       "category": "development"
     }

@@ -1,6 +1,6 @@
 # gu for Claude Code
 
-Turn the scripts and command-line tools you write for yourself into tested tools Claude can find and use in every project.
+Wrap local scripts and command-line tools as tested MCP tools that Claude Code can use across projects.
 
 ## Install
 
